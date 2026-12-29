@@ -1,0 +1,37 @@
+{
+  "Shipped": {
+    "expect": "pass",
+    "cross_check": true,
+    "role": "shipped user_batch + abstract stage classifier: active batch/empty dock/grace window respected, stale orphan rejected, HELD/BATCHED never GREEN or BATCH_READY"
+  },
+  "MutAdoptStaleOrphan": {
+    "expect": "fail",
+    "violates": "StaleOrphanNeverAdopted",
+    "cross_check": true,
+    "role": "mutation: adopt_orphaned_batch_branch adopts a stale orphan batch branch older than STALE_ADOPTION_MAX_AGE_S"
+  },
+  "MutSailWhileBatchActive": {
+    "expect": "fail",
+    "violates": "ActiveBatchBlocksSailing",
+    "cross_check": true,
+    "role": "mutation: evaluate_rule_b permits sailing while an active_batch is still open"
+  },
+  "MutIgnoreGraceWindow": {
+    "expect": "fail",
+    "violates": "GraceWindowHoldsThresholdSail",
+    "cross_check": true,
+    "role": "mutation: evaluate_rule_b sails immediately at max_branches without waiting for SAIL_GRACE_MINUTES"
+  },
+  "MutHeldReportsGreen": {
+    "expect": "fail",
+    "violates": "HeldNeverGreenOrBatchReady",
+    "cross_check": true,
+    "role": "mutation: stage classifier skips hold check and reports GREEN or BATCH_READY for a held PR"
+  },
+  "MutBatchedReportsGreen": {
+    "expect": "fail",
+    "violates": "BatchedNeverGreenOrBatchReady",
+    "cross_check": true,
+    "role": "mutation: stage classifier skips batched-member check and reports GREEN or BATCH_READY for a batched member"
+  }
+}

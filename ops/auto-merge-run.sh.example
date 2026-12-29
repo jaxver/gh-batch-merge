@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO="${AUTO_MERGE_REPO:?Set AUTO_MERGE_REPO=owner/repo}"
+STATE_FILE="${AUTO_MERGE_STATE:-$HOME/.local/state/gh-batch-merge/auto-merge-state.json}"
+REPO_DIR="${AUTO_MERGE_REPO_DIR:-$PWD}"
+LOCK_FILE="${AUTO_MERGE_LOCK:-$HOME/.local/state/gh-batch-merge/auto-merge.lock}"
+
+mkdir -p "$(dirname "$STATE_FILE")" "$(dirname "$LOCK_FILE")"
+
+exec flock -n "$LOCK_FILE" gh-batch-merge auto-merge \
+  --repo "$REPO" \
+  --repo-dir "$REPO_DIR" \
+  --state-file "$STATE_FILE" \
+  "$@"

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "drop-hint-head-check",
+    "file": "src/gh_batch_merge/merge_batch.py",
+    "find": "if hint is None or stacked or hint[0] != head:",
+    "replace": "if hint is None or stacked:",
+    "tests": [
+      "../../tests/test_merge_batch.py"
+    ],
+    "killed_by": "test_prs_the_state_file_already_holds_are_not_snapshotted_again",
+    "why": "Without the head check a stale hold hint from the state file freezes a PR whose head_sha moved (MovedHeadReEvaluated)."
+  }
+]

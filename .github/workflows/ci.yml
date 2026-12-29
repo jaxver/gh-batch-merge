@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package
+        run: pip install -e ".[test]"
+
+      - name: Run unit tests
+        run: pytest -q
+
+      - name: Run ruff
+        run: pipx run ruff==0.17.8 check src tests
+
+      - name: Check formal model layouts
+        run: |
+          python3 formal/user-batch-and-pr-stage/scripts/check.py --check-layout
+          python3 formal/ci-merge-batch-and-dedupe/scripts/check.py --check-layout
+          python3 formal/review-and-admission/scripts/check.py --check-layout
+
+      - name: Run REUSE lint
+        run: pipx run reuse lint

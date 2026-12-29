@@ -1,0 +1,35 @@
+[
+  {
+    "id": "adopt-stale-orphan",
+    "file": "src/gh_batch_merge/user_batch.py",
+    "find": "if head_ts < cutoff_ts:",
+    "replace": "if False and head_ts < cutoff_ts:",
+    "tests": [
+      "../../tests/test_formal_ci_user_batch_and_pr_stage.py"
+    ],
+    "killed_by": "test_stale_orphan_branch_is_never_adopted",
+    "why": "Without the STALE_ADOPTION_MAX_AGE_S age check, adopt_orphaned_batch_branch resurrects stale orphan batch branches over the live dock (StaleOrphanNeverAdopted)."
+  },
+  {
+    "id": "sail-while-batch-active",
+    "file": "src/gh_batch_merge/user_batch.py",
+    "find": "    if state.active_batch is not None:\n        ref = f\"PR #{state.active_batch.pr_number}\"",
+    "replace": "    if False and state.active_batch is not None:\n        ref = f\"PR #{state.active_batch.pr_number}\"",
+    "tests": [
+      "../../tests/test_formal_ci_user_batch_and_pr_stage.py"
+    ],
+    "killed_by": "test_active_batch_blocks_sailing",
+    "why": "Without the active_batch guard, evaluate_rule_b permits sailing while a batch PR is still open (ActiveBatchBlocksSailing)."
+  },
+  {
+    "id": "ignore-grace-window",
+    "file": "src/gh_batch_merge/user_batch.py",
+    "find": "if newest_age < SAIL_GRACE_MINUTES:",
+    "replace": "if False and newest_age < SAIL_GRACE_MINUTES:",
+    "tests": [
+      "../../tests/test_formal_ci_user_batch_and_pr_stage.py"
+    ],
+    "killed_by": "test_grace_window_holds_threshold_sail",
+    "why": "Without the SAIL_GRACE_MINUTES check, evaluate_rule_b sails immediately at max_branches before ready branches finish arriving (GraceWindowHoldsThresholdSail)."
+  }
+]

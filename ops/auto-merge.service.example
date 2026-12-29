@@ -1,0 +1,16 @@
+[Unit]
+Description=Run gh-batch-merge auto-merge gate sweep
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/src/my-repo
+ExecStart=%h/.local/share/gh-batch-merge/auto-merge-run.sh
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=AUTO_MERGE_REPO=owner/repo
+Environment=AUTO_MERGE_STATE=%h/.local/state/gh-batch-merge/auto-merge-state.json
+Environment=GH_BATCH_MERGE_FOCUSED_WORKFLOW=validation-gates.yml
+Environment=GH_BATCH_MERGE_HEAVY_CONTEXT=heavy-validation
+TimeoutStartSec=10min
+Nice=10

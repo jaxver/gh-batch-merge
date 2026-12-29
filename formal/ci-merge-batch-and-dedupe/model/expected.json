@@ -1,0 +1,25 @@
+{
+  "Shipped": {
+    "expect": "pass",
+    "cross_check": true,
+    "role": "shipped merge_batch + heavy-dedupe: status!=completed, sha-checked close, stale hold hint ignored"
+  },
+  "MutCompletedRunBlocksRetry": {
+    "expect": "fail",
+    "violates": "RetryAfterFailureProceeds",
+    "cross_check": true,
+    "role": "heavy-dedupe (.conclusion != cancelled): completed failed run blocks retry dispatch"
+  },
+  "MutCloseMovedHead": {
+    "expect": "fail",
+    "violates": "NoCloseOnMovedHead",
+    "cross_check": true,
+    "role": "mutation: ReconcileMerged closes member PR even when head SHA moved past batch snapshot"
+  },
+  "MutStaleHintFreezesPR": {
+    "expect": "fail",
+    "violates": "MovedHeadReEvaluated",
+    "cross_check": true,
+    "role": "_already_decided: stale hold hint freezes PR after a new commit moves head"
+  }
+}

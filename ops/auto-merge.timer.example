@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodic gh-batch-merge auto-merge sweep
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=3min
+RandomizedDelaySec=20s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

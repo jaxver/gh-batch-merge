@@ -1,0 +1,30 @@
+{
+  "covered": [
+    {
+      "file": "src/gh_batch_merge/user_batch.py",
+      "symbol": "evaluate_rule_b",
+      "models": "EvaluateRuleB: active batch blocks sailing, empty dock blocks sailing, grace window holds threshold sail",
+      "sha256": "5327b353827a3921621c92bd8d3c2c7576646718139d9d5d0a229e8e63f37d52"
+    },
+    {
+      "file": "src/gh_batch_merge/user_batch.py",
+      "symbol": "refresh_active_batch",
+      "models": "RefreshActiveBatch: clears active batch and member labels once batch PR merges or closes",
+      "sha256": "35ec828a10b733cbe62a63c2a770464494d4bb213d5fe5cd3771c2ec427ac39a"
+    },
+    {
+      "file": "src/gh_batch_merge/user_batch.py",
+      "symbol": "adopt_orphaned_batch_branch",
+      "models": "AdoptOrphan: skips stale orphan batch branches older than STALE_ADOPTION_MAX_AGE_S",
+      "sha256": "9d3d2d0a820cd08e29c75dc74f1639119771fcc6dbd607e9ff3e9a114e123715"
+    },
+    {
+      "file": "src/gh_batch_merge/user_batch.py",
+      "symbol": "reconcile_labels",
+      "models": "ReconcileLabels: aligns batch-queued and batch-sailed labels with dock and active_batch",
+      "sha256": "2c4aae9f11461f4253fbd7b49d0db9a5f93c3591acc8f67a2acc52cc7a651a62"
+    }
+  ],
+  "checked_at": "2026-12-29T00:00:00+00:00",
+  "checked_with": "check.py --check-layout"
+}

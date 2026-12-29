@@ -1,0 +1,57 @@
+[
+  {
+    "id": "double-review-lap",
+    "file": "src/gh_batch_merge/review_admission_controller.py",
+    "find": "    if active_review_live:\n        return False",
+    "replace": "    if False and active_review_live:\n        return False",
+    "tests": [
+      "../../tests/test_formal_ci_review_and_admission.py"
+    ],
+    "killed_by": "test_at_most_one_live_review_lap",
+    "why": "Without the active_review_live check, can_dispatch_review_lap allows duplicate live review laps (AtMostOneLiveReviewLap)."
+  },
+  {
+    "id": "release-heavy-without-green-tier0",
+    "file": "src/gh_batch_merge/review_admission_controller.py",
+    "find": "    return tier0_verdict == \"green\"",
+    "replace": "    return True",
+    "tests": [
+      "../../tests/test_formal_ci_review_and_admission.py"
+    ],
+    "killed_by": "test_heavy_release_requires_green_tier0_and_no_live_review",
+    "why": "Without tier0_verdict == 'green', can_release_heavy releases heavy validation jobs on red/pending tier-0 (NeverReleaseHeavyWithoutGreenTier0)."
+  },
+  {
+    "id": "merge-stale-head",
+    "file": "src/gh_batch_merge/review_admission_controller.py",
+    "find": "    if not verified_head or verified_head != live_head:",
+    "replace": "    if False and (not verified_head or verified_head != live_head):",
+    "tests": [
+      "../../tests/test_formal_ci_review_and_admission.py"
+    ],
+    "killed_by": "test_merge_never_commits_stale_head",
+    "why": "Without head SHA equality, can_merge_head allows merging a stale head (NeverMergeStaleHead)."
+  },
+  {
+    "id": "repair-gate-ignores-capped",
+    "file": "src/gh_batch_merge/review_admission_controller.py",
+    "find": "    return bool(head_gate_should_run) and admission_action == \"run-agent\"",
+    "replace": "    return bool(head_gate_should_run)",
+    "tests": [
+      "../../tests/test_formal_ci_review_and_admission.py"
+    ],
+    "killed_by": "test_repair_cap_enforced",
+    "why": "Without checking admission_action == 'run-agent', evaluate_repair_gate runs repair past the lap cap (RepairCapNeverExceeded)."
+  },
+  {
+    "id": "close-lap-success-on-failure",
+    "file": "src/gh_batch_merge/review_admission_controller.py",
+    "find": "        if result in (\"failure\", \"cancelled\"):\n            return \"failure\"",
+    "replace": "        if False and result in (\"failure\", \"cancelled\"):\n            return \"failure\"",
+    "tests": [
+      "../../tests/test_formal_ci_review_and_admission.py"
+    ],
+    "killed_by": "test_failed_job_never_closes_lap_success",
+    "why": "Without checking failure/cancelled results, close_lap_conclusion closes failed review laps as success (FailedJobNeverClosesLapSuccess)."
+  }
+]

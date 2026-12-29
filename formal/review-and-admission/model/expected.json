@@ -1,0 +1,43 @@
+{
+  "Shipped": {
+    "expect": "pass",
+    "cross_check": true,
+    "role": "shipped review-loop + admission + auto-merge: single live lap, green tier-0 before heavy release, same head on merge, repair cap <= 2, failed job closes lap failure"
+  },
+  "NoFair": {
+    "expect": "fail",
+    "violates": "temporal",
+    "cross_check": false,
+    "role": "witness: without weak fairness, PR never reaches Done"
+  },
+  "MutDoubleReviewLap": {
+    "expect": "fail",
+    "violates": "AtMostOneLiveReviewLap",
+    "cross_check": true,
+    "role": "mutation: can_dispatch_review_lap skips active_review_live guard"
+  },
+  "MutReleaseHeavyOnRedOrLive": {
+    "expect": "fail",
+    "violates": "NeverReleaseHeavyWithoutGreenTier0",
+    "cross_check": true,
+    "role": "mutation: can_release_heavy skips green tier-0 / active review guard"
+  },
+  "MutMergeStaleHead": {
+    "expect": "fail",
+    "violates": "NeverMergeStaleHead",
+    "cross_check": true,
+    "role": "mutation: can_merge_head skips verified_head == live_head check"
+  },
+  "MutExceedRepairCap": {
+    "expect": "fail",
+    "violates": "RepairCapNeverExceeded",
+    "cross_check": true,
+    "role": "mutation: evaluate_repair_gate ignores capped admission action"
+  },
+  "MutCloseLapSuccessOnFailure": {
+    "expect": "fail",
+    "violates": "FailedJobNeverClosesLapSuccess",
+    "cross_check": true,
+    "role": "mutation: close_lap_conclusion returns success when a job failed"
+  }
+}

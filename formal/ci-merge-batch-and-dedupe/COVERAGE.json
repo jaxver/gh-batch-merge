@@ -1,0 +1,36 @@
+{
+  "covered": [
+    {
+      "file": "src/gh_batch_merge/merge_batch.py",
+      "symbol": "_already_decided",
+      "models": "EvaluateHintAndOpenCandidate: ignore stale hold hint when head SHA moved past hintSha",
+      "sha256": "b75c9145c3fe214a6e2746f9bb35f0e039323531403a5cad868930e6b32aef64"
+    },
+    {
+      "file": "src/gh_batch_merge/merge_batch.py",
+      "symbol": "collect_units",
+      "models": "EvaluateHintAndOpenCandidate: loads units and re-evaluates moved heads",
+      "sha256": "2ad1def0ffc8ac33cdb094b742a8d9f337401f9714e3cdb1f2f5b51db16bf192"
+    },
+    {
+      "file": "src/gh_batch_merge/merge_batch.py",
+      "symbol": "select_batch",
+      "models": "EvaluateHintAndOpenCandidate: admits eligible open non-solo PRs",
+      "sha256": "15e05dab8de9cea78aef401562f6a623bf54447e03f26dd76e0be133b8f6262b"
+    },
+    {
+      "file": "src/gh_batch_merge/merge_batch.py",
+      "symbol": "open_candidate",
+      "models": "EvaluateHintAndOpenCandidate: opens candidate and applies queue-batched label",
+      "sha256": "8c1c1bf84a4a02486d2e6a50863b7ca0e464f01c8da52869e3ee64af73b1721d"
+    },
+    {
+      "file": "src/gh_batch_merge/merge_batch.py",
+      "symbol": "reconcile",
+      "models": "ReconcileMerged and ReconcileMovedOrFailed: clear queue-batched, guard close on moved head, mark solo on red",
+      "sha256": "e949313c86bffb5ca803a76e60903c21a3de50bc432b0ec06951258877e3b0d3"
+    }
+  ],
+  "checked_at": "2026-12-29T00:00:00+00:00",
+  "checked_with": "check.py --check-layout"
+}

@@ -1,0 +1,56 @@
+{
+  "covered": [
+    {
+      "file": "src/gh_batch_merge/review_admission_controller.py",
+      "symbol": "evaluate_repair_gate",
+      "sha256": "34f5bb2627ba019d7ab664d28df967b6d78116ee7745e2405660664084efe859"
+    },
+    {
+      "file": "src/gh_batch_merge/review_admission_controller.py",
+      "symbol": "resolve_repair_outcome",
+      "sha256": "9557d8c5172a1f4a52dab546ab9f56e4934fca7a61ee44a929d325cebd7042e8"
+    },
+    {
+      "file": "src/gh_batch_merge/review_admission_controller.py",
+      "symbol": "close_lap_conclusion",
+      "sha256": "fa8297bc7c8eff9a09c43595394ecae398be1e6023791d7bec867997038dd42c"
+    },
+    {
+      "file": "src/gh_batch_merge/review_admission_controller.py",
+      "symbol": "can_dispatch_review_lap",
+      "sha256": "712a1f03b0ac36c9fc233a7021208d758758a39c0fe068ab288c6d327933278d"
+    },
+    {
+      "file": "src/gh_batch_merge/review_admission_controller.py",
+      "symbol": "can_release_heavy",
+      "sha256": "d59a7503ecb0365fc15f98a148d034d8561b7f1e118d57aa0b8fd598d696b732"
+    },
+    {
+      "file": "src/gh_batch_merge/review_admission_controller.py",
+      "symbol": "can_merge_head",
+      "sha256": "28f80582ef5a5b4a19f8f177a5c24014cf52dec9d4343cbc0d8f8986b0bc3505"
+    },
+    {
+      "file": "src/gh_batch_merge/heavy_admission.py",
+      "symbol": "_hold_or_release",
+      "sha256": "878035d7879a8b49a7eef38615724bf1003a5aae1fb5f6e655803e1d68054504"
+    },
+    {
+      "file": "src/gh_batch_merge/heavy_admission.py",
+      "symbol": "decide_release",
+      "sha256": "f88ed89443f33c565b64e8289bccb7f26cb9b8a8aee42444aad0a0d4e1a353b9"
+    },
+    {
+      "file": "src/gh_batch_merge/auto_merge.py",
+      "symbol": "decide",
+      "sha256": "f9c1d3846cd988bb0503d463a0b5c58eae3b52e4d570792cbc24cb2561dc4d3b"
+    },
+    {
+      "file": "src/gh_batch_merge/repair_admission.py",
+      "symbol": "decide",
+      "sha256": "09ae6009deb7db56a9fa3b5a707b013b3f8eb6625b3b5658cfafa5650bdce6be"
+    }
+  ],
+  "checked_at": "2026-12-29T00:00:00+00:00",
+  "checked_with": "check.py --check-layout"
+}
