@@ -1,5 +1,9 @@
 # gh-batch-merge
 
+[![CI](https://github.com/jaxver/gh-batch-merge/actions/workflows/ci.yml/badge.svg)](https://github.com/jaxver/gh-batch-merge/actions/workflows/ci.yml)
+
+Part of [agentic-dev-stack](https://github.com/jaxver/agentic-dev-stack).
+
 Speculative PR batching, heavy-validation admission, merge-integrity checking,
 and auto-merge gates for GitHub repositories — extracted into a small,
 repository-agnostic Python CLI and backed by three TLA+ formal models.
@@ -154,6 +158,13 @@ python3 formal/ci-merge-batch-and-dedupe/scripts/check.py --check-layout
 python3 formal/review-and-admission/scripts/check.py --check-layout
 uvx reuse lint
 ```
+
+## Related
+
+- [agentic-dev-stack](https://github.com/jaxver/agentic-dev-stack)
+- [orca-factory](https://github.com/jaxver/orca-factory)
+- [agent-guardrails](https://github.com/jaxver/agent-guardrails)
+- [ciDash](https://github.com/jaxver/ciDash)
 
 ## License
 

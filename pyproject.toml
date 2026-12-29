@@ -24,6 +24,11 @@ classifiers = [
     "Topic :: Software Development :: Quality Assurance",
 ]
 
+[project.urls]
+Homepage = "https://github.com/jaxver/agentic-dev-stack"
+Repository = "https://github.com/jaxver/gh-batch-merge"
+Issues = "https://github.com/jaxver/gh-batch-merge/issues"
+
 [project.scripts]
 gh-batch-merge = "gh_batch_merge.cli:main"
 
